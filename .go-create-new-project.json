@@ -1,0 +1,162 @@
+{
+  "status": "reserved",
+  "reservation_id": "ebf7ecad5b78bb0bf4f8",
+  "created_at": "2026-08-24T12:03:29+00:00",
+  "date": "2026-08-24",
+  "tier": "large",
+  "path": "/Users/tog_11/code/我的go/30个/family-dialogue-orchestrator-117",
+  "summary": {
+    "name": "家庭对话编排与年度口述史工作台",
+    "slug": "family-dialogue-orchestrator-117",
+    "core_problem": "家庭需要把一次性的AI提问变成可持续的代际对话流程：依据成员关系、年龄阶段、性格、近期动态和敏感边界生成个性化话题，记录文字与语音回答，处理话题冷却和回答撤回，并将全年可追溯的对话素材整理成年度回忆册。",
+    "users": [
+      "家庭创建者",
+      "家庭成员",
+      "负责组织聚餐的家庭成员",
+      "希望整理家庭口述史的成员"
+    ],
+    "domain_objects": [
+      "家庭档案",
+      "家庭成员",
+      "关系与代际角色",
+      "家庭动态",
+      "话题模板",
+      "个性化话题",
+      "话题版本",
+      "成员回答",
+      "语音回答资产",
+      "敏感主题规则",
+      "参与度快照",
+      "年度回忆册",
+      "月度精选",
+      "金句候选",
+      "异步生成任务",
+      "AI提示词版本"
+    ],
+    "aggregate_relationships": [
+      "家庭档案聚合成员、关系、动态、偏好和敏感主题规则",
+      "个性化话题聚合背景、引导语、回答方向、冷却信息和成员回答",
+      "年度回忆册聚合月度精选、金句候选、关键词和来源回答",
+      "异步生成任务关联话题生成、语音转写或年度回忆册生成过程"
+    ],
+    "workflows": [
+      "创建家庭并建立成员关系、偏好和敏感边界",
+      "根据家庭上下文生成并确认当天唯一话题",
+      "成员提交文字或语音回答并追踪回答状态",
+      "按话题冷却规则回顾历史话题并发起重新讨论",
+      "处理语音转写任务并将有效转写纳入对话档案",
+      "按月份整理精选话题、金句和家庭关键词",
+      "生成年度回忆册并导出Markdown或PDF"
+    ],
+    "rules": [
+      "同一家庭同一天只能有一个生效的今日话题，重复生成请求必须幂等",
+      "近期已讨论主题进入冷却窗口，敏感主题必须通过家庭边界和成员选择双重过滤",
+      "回答只能归属于当前家庭成员，同一成员对同一话题只能保留一个当前版本",
+      "撤回的回答不能参与后续摘要、统计和年度回忆册",
+      "语音回答必须记录媒体格式、大小、时长和转写状态",
+      "年度回忆册中的精选、金句和关键词必须能追溯到原始话题与回答",
+      "后台任务失败后按重试次数和退避窗口恢复，重复执行不能产生重复产物",
+      "参与度统计只计算确认的有效回答，不统计草稿和失败任务"
+    ],
+    "modules": [
+      "家庭档案与成员关系",
+      "家庭动态与偏好",
+      "话题模板与AI生成编排",
+      "敏感主题与冷却策略",
+      "文字回答与语音回答",
+      "语音转写任务",
+      "历史回顾",
+      "年度回忆册",
+      "统计与参与度",
+      "认证与家庭访问边界",
+      "异步队列、重试和幂等",
+      "持久化、缓存、日志和限流"
+    ],
+    "api_surface": [
+      "认证与会话接口",
+      "家庭档案、成员、关系、动态和偏好接口",
+      "话题生成、今日话题、历史回顾和冷却接口",
+      "文字回答、语音上传、转写状态和回答撤回接口",
+      "年度回忆册生成、导出和来源追踪接口",
+      "统计、任务状态和健康检查接口"
+    ],
+    "complexity": {
+      "domain_objects": 16,
+      "workflows": 7,
+      "api_routes": 26,
+      "frontend_surfaces": 6,
+      "frontend_interactions": 30,
+      "background_mechanisms": 4,
+      "professional_rules": 8,
+      "external_formats": 4,
+      "planned_go_files": 62,
+      "planned_go_lines": 5350,
+      "frontend": {
+        "api_calls": 26,
+        "key_flows": 7,
+        "business_capabilities": [
+          "按家庭关系、成员阶段、偏好和敏感边界编排个性化话题",
+          "以冷却窗口和幂等键避免话题重复与敏感内容连续出现",
+          "支持文字与语音回答并以任务状态追踪转写结果",
+          "从年度精选和金句回溯到原始话题与成员回答",
+          "按有效回答计算参与度、回答率和话题类型热度"
+        ]
+      }
+    },
+    "date": "2026-08-24",
+    "tier": "large",
+    "readme_language": "zh-CN",
+    "frontend": {
+      "technology": "web/index.html、web/app.css、web/app.js，使用原生浏览器JavaScript通过fetch调用Go HTTP API，并支持MediaRecorder语音录音",
+      "entrypoint": "GET / 从web/index.html启动家庭工作台，登录后在同一浏览器工作台切换今日话题、家庭档案、回答收集、历史回顾、年度回忆册和统计视图",
+      "api_calls": [
+        "POST /api/v1/auth/register",
+        "POST /api/v1/auth/login",
+        "GET /api/v1/session",
+        "POST /api/v1/family",
+        "GET /api/v1/family",
+        "PUT /api/v1/family",
+        "GET /api/v1/family/members",
+        "POST /api/v1/family/members",
+        "PUT /api/v1/family/members/:id",
+        "DELETE /api/v1/family/members/:id",
+        "GET /api/v1/family/preferences",
+        "PUT /api/v1/family/preferences",
+        "POST /api/v1/family/dynamics",
+        "GET /api/v1/family/dynamics",
+        "POST /api/v1/topics/generate",
+        "GET /api/v1/topics/today",
+        "GET /api/v1/topics",
+        "GET /api/v1/topics/review",
+        "POST /api/v1/topics/:id/reopen",
+        "GET /api/v1/topics/:id/responses",
+        "POST /api/v1/topics/:id/responses",
+        "POST /api/v1/topics/:id/audio",
+        "GET /api/v1/responses/:id/task",
+        "DELETE /api/v1/responses/:id",
+        "GET /api/v1/annual-book",
+        "POST /api/v1/annual-book/generate",
+        "GET /api/v1/annual-book/export",
+        "GET /api/v1/stats"
+      ],
+      "key_flows": [
+        "注册并创建家庭，录入成员关系、偏好、家庭动态和敏感边界",
+        "请求今日个性化话题，经过冷却与敏感度规则后幂等生成并展示",
+        "家庭成员提交文字回答或浏览器录音，查看回答收集状态",
+        "后台处理语音转写任务并展示处理中、成功、失败和重试状态",
+        "从历史话题中发现冷却期已结束的内容并发起重新讨论",
+        "生成年度回忆册，查看月份精选、金句候选和原始回答来源",
+        "查看参与度统计并导出Markdown或PDF年度回忆册"
+      ],
+      "business_capabilities": [
+        "按家庭关系、成员阶段、偏好和敏感边界编排个性化话题",
+        "以冷却窗口和幂等键避免话题重复与敏感内容连续出现",
+        "支持文字与语音回答并以任务状态追踪转写结果",
+        "从年度精选和金句回溯到原始话题与成员回答",
+        "按有效回答计算参与度、回答率和话题类型热度"
+      ]
+    }
+  },
+  "fingerprint": "cbbb25498cff04438f3f1f824fc2ae5cbc3f4a956c922c262fcc39f74e589082",
+  "preexisting": false
+}
